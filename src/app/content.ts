@@ -287,10 +287,19 @@ export const systems: System[] = [
   {
     id: 'horus',
     name: 'Fichas Horus',
-    stack: 'Angular, .NET 7+, C#, SQL Server, Power BI',
+    stack: 'Angular, TypeScript, Power BI',
     description: {
-      es: 'Plataforma de censado y toma de datos que se vendía a gobiernos: índices de pobreza, embarazadas, hospitales, calles y el estado de los edificios. Con esos datos se generaban fichas con filtros y tableros de Power BI. Hice prácticamente solo todo el frontend, con más de 10 variaciones, porque cada gobierno tenía el suyo, y también los tableros. Es de los proyectos más grandes en los que trabajé.',
-      en: 'Census and data collection platform sold to governments: poverty rates, pregnant women, hospitals, streets and the condition of buildings. That data fed filterable record sheets and Power BI dashboards. I built practically the whole frontend on my own, in more than 10 variations because each government had its own, and the dashboards too. It is one of the largest projects I have worked on.',
+      es: 'Sistema de censo para gobiernos. Releva índices de pobreza, embarazos, hospitales, calles y el estado de los edificios, y lo muestra en fichas con filtros y tableros de Power BI. Hice todo el frontend solo, en más de 10 versiones, una para cada gobierno, y también los tableros.',
+      en: 'Census system for governments. It records poverty rates, pregnancies, hospitals, streets and the condition of buildings, and presents them in filterable records and Power BI dashboards. I built the entire frontend on my own, in more than 10 versions, one per government, plus the dashboards.',
+    },
+  },
+  {
+    id: 'cardioapp',
+    name: 'CardioApp',
+    stack: 'React Native, .NET 7+, C#, SQL Server',
+    description: {
+      es: 'App por suscripción que mantiene en contacto a los pacientes con su cardiólogo. El paciente envía una consulta con sus síntomas y la app le asigna un nivel de emergencia, para que el cardiólogo vea primero lo más urgente. Hice todo: la app, el backend y la base de datos.',
+      en: 'Subscription app that keeps patients in touch with their cardiologist. Patients send a query with their symptoms and the app assigns it an emergency level, so the cardiologist sees the most urgent cases first. I built all of it: the app, the backend and the database.',
     },
   },
   {
@@ -298,44 +307,53 @@ export const systems: System[] = [
     name: 'Círculo Billetera',
     stack: 'React Native, Expo, .NET 7, C#, SQL Server',
     description: {
-      es: 'Billetera móvil para Android e iOS. Las empresas le asignan crédito a sus empleados, y ellos lo gastan en los comercios adheridos pagando con QR. Desarrollé solo gran parte del frontend.',
-      en: 'Mobile wallet for Android and iOS. Companies give their employees credit, and they spend it at member shops by paying with QR codes. I built a large part of the frontend on my own.',
+      es: 'Billetera móvil para Android e iOS. La empresa le da crédito a cada empleado, que lo gasta en comercios adheridos pagando con QR. Hice todo el frontend solo y parte del backend.',
+      en: 'Mobile wallet for Android and iOS. A company gives each employee credit to spend at member shops, paying by QR code. I built the entire frontend on my own and part of the backend.',
+    },
+  },
+  {
+    id: 'cuida',
+    name: 'Cuida',
+    stack: 'React Native',
+    description: {
+      es: 'App para acompañar a mujeres embarazadas, en iOS y Android. Reúne en el celular el registro de los turnos médicos y el seguimiento de cada embarazo.',
+      en: 'App that supports pregnant women, on iOS and Android. It brings medical appointments and the follow-up of each pregnancy together on the phone.',
     },
   },
   {
     id: 'physis',
     name: 'Physis Acopio',
-    stack: 'Angular, .NET 7+, C#, SQL Server',
+    stack: 'Angular, TypeScript',
     description: {
-      es: 'Plataforma de procesamiento de datos en tiempo real con reglas de negocio complejas. Lideré el desarrollo completo: base de datos, API y frontend.',
-      en: 'Real-time data processing platform with complex business rules. I led development end to end: database, APIs and frontend.',
+      es: 'Sistema para empresas que acopian granos: contratos, stock en silos, pesaje y liquidaciones. Hice el frontend, con datos en tiempo real y muchas reglas de negocio.',
+      en: 'System for grain storage companies: contracts, silo stock, weighing and settlements. I built the frontend, with real-time data and many business rules.',
     },
   },
   {
     id: 'integra',
     name: 'Integra / DelAgro',
-    stack: 'Angular, .NET 7+, C#, SQL Server',
+    stack: 'Angular, TypeScript',
     description: {
-      es: 'Sistema financiero con manejo de estado complejo y arquitectura basada en API. Diseñé la arquitectura y lo construí en frontend y backend.',
-      en: 'Financial system with complex state management and an API-driven architecture. I architected and built it across frontend and backend.',
+      es: 'Sistema financiero para el agro. Hice el frontend, con pantallas que manejan mucha información a la vez y se actualizan desde la API.',
+      en: 'Financial system for the farming sector. I built the frontend, with data-heavy screens kept up to date from the API.',
     },
   },
   {
     id: 'dataxprt',
     name: 'DataXPRT',
-    stack: 'Angular, .NET 7+, C#, SQL Server',
+    stack: 'Angular, TypeScript',
     description: {
-      es: 'Procesamiento de facturas integrado con API y sistemas externos, con foco en confiabilidad y rendimiento.',
-      en: 'Invoice processing platform integrated with external APIs and systems, with a focus on reliability and performance.',
+      es: 'Procesa facturas y las conecta con otros sistemas. Hice el frontend, con foco en que la carga fuera rápida y confiable.',
+      en: 'Processes invoices and connects them with other systems. I built the frontend, focused on making the workflow fast and reliable.',
     },
   },
   {
     id: 'simsa',
     name: 'SIMSA',
-    stack: 'Angular, .NET 7+, C#, SQL Server',
+    stack: 'Angular, TypeScript',
     description: {
-      es: 'Presentación digital de declaraciones para el sector minero, con flujos seguros e integraciones de backend.',
-      en: 'Digital filing of declarations for the mining sector, with secure workflows and backend integrations.',
+      es: 'Sistema de la provincia de Salta donde las empresas mineras declaran su producción y pagan sus regalías. Hice el frontend de esas declaraciones.',
+      en: 'System run by the province of Salta where mining companies declare their production and pay royalties. I built the frontend for those declarations.',
     },
   },
 ];
