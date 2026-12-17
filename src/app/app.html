@@ -1,1 +1,268 @@
-<router-outlet />
+<div id="top" class="flex min-h-svh flex-col">
+  <header class="wrap flex items-center justify-between gap-6 py-6">
+    <p>{{ ui.place[lang()] }}</p>
+    <div class="flex items-center gap-6">
+      <nav class="hidden gap-6 sm:flex">
+        <a class="hover:underline" href="#projects">{{ ui.navProjects[lang()] }}</a>
+        <a class="hover:underline" href="#experience">{{ ui.navExperience[lang()] }}</a>
+        <a class="hover:underline" href="#contact">{{ ui.navContact[lang()] }}</a>
+      </nav>
+      <button
+        type="button"
+        class="min-h-11 px-2 font-bold hover:underline"
+        [attr.lang]="lang() === 'es' ? 'en' : 'es'"
+        (click)="toggleLang()"
+      >
+        {{ lang() === 'es' ? 'English' : 'Español' }}
+      </button>
+    </div>
+  </header>
+
+  <section class="wrap flex flex-1 flex-col lg:flex-row lg:gap-8">
+    <div class="flex flex-1 flex-col justify-center py-10 lg:py-12">
+      <h1
+        class="text-[clamp(4.5rem,21vw,10rem)] font-black leading-[0.86] tracking-[-0.05em] lg:text-[clamp(8rem,13vw,15rem)]"
+      >
+        Patricio Paz
+      </h1>
+      <p
+        class="mt-6 text-[clamp(1.375rem,2.6vw,2.75rem)] font-medium leading-tight tracking-[-0.02em]"
+      >
+        Full Stack Developer & Technical Lead
+      </p>
+      <p class="mt-6 max-w-[60ch] text-lg leading-relaxed">{{ ui.summary[lang()] }}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg">
+        <a
+          class="bg-ink px-6 py-3.5 font-bold text-white hover:underline"
+          [href]="'mailto:' + c.email"
+        >
+          {{ ui.write[lang()] }}
+        </a>
+        <a class="link" [href]="c.cv" download>{{ ui.downloadCv[lang()] }}</a>
+        <a class="link" [href]="c.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <img
+      class="w-72 self-center sm:w-96 lg:w-[42%] lg:max-w-[42rem] lg:self-end"
+      ngSrc="patricio-paz.webp"
+      width="992"
+      height="888"
+      priority
+      alt="Patricio Paz"
+    />
+  </section>
+
+  <nav class="flex flex-wrap" [attr.aria-label]="ui.projects[lang()]">
+    @for (project of c.projects; track project.id) {
+      <a
+        class="flex-auto px-5 py-4 font-bold -outline-offset-4 hover:underline lg:py-6"
+        [href]="'#' + project.id"
+        [style.background-color]="project.bg"
+        [style.color]="project.ink"
+        >{{ project.name }}</a
+      >
+    }
+  </nav>
+</div>
+
+<main>
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pb-8 pt-20">
+      <h2 id="projects-title" class="text-4xl font-bold tracking-tight sm:text-5xl">
+        {{ ui.projects[lang()] }}
+      </h2>
+      <div class="flex gap-8 text-lg">
+        <button type="button" class="link min-h-11 font-bold" (click)="page(cards, -1)">
+          {{ ui.previous[lang()] }}
+        </button>
+        <button type="button" class="link min-h-11 font-bold" (click)="page(cards, 1)">
+          {{ ui.next[lang()] }}
+        </button>
+      </div>
+    </div>
+
+    <div
+      #cards
+      class="relative flex snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 [scrollbar-width:none] motion-safe:scroll-smooth sm:scroll-px-8 sm:px-8 lg:scroll-px-12 lg:px-12"
+    >
+      @for (project of c.projects; track project.id) {
+        <article
+          class="flex w-[84vw] shrink-0 snap-start scroll-mt-44 flex-col p-6 sm:w-96"
+          [id]="project.id"
+          [style.background-color]="project.bg"
+          [style.color]="project.ink"
+        >
+          <h3 class="text-3xl font-black tracking-[-0.035em]">{{ project.name }}</h3>
+
+          <img
+            class="my-5 h-36 w-auto self-start"
+            [ngSrc]="'drawings/' + project.id + '.svg'"
+            width="640"
+            height="360"
+            alt=""
+          />
+
+          <div class="flex grow flex-col">
+            <p class="leading-relaxed">{{ project.description[lang()] }}</p>
+            <p class="mt-3 font-bold">{{ project.stack }}</p>
+            <div class="mt-auto">
+              @if (project.photos; as photos) {
+                <ul class="grid grid-cols-3 gap-2 pt-6" [attr.aria-label]="ui.photos[lang()]">
+                  @for (photo of photos; track photo.file) {
+                    <li>
+                      <button
+                        type="button"
+                        class="relative block aspect-[16/10] w-full overflow-hidden hover:outline hover:outline-[3px] hover:outline-offset-2"
+                        aria-haspopup="dialog"
+                        (click)="openPhoto(project, $index, viewer)"
+                      >
+                        <img
+                          class="object-cover object-left-top"
+                          fill
+                          sizes="8rem"
+                          [ngSrc]="'projects/' + photo.file"
+                          [alt]="photo.caption[lang()]"
+                        />
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+              <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-5">
+                @if (project.url; as url) {
+                  <a class="link font-bold" [href]="url" target="_blank" rel="noopener">
+                    {{ domain(url) }}<span class="sr-only">&ngsp;{{ ui.newTab[lang()] }}</span>
+                  </a>
+                }
+                @if (project.inProgress) {
+                  <p>{{ ui.inProgress[lang()] }}</p>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="wrap py-24" aria-labelledby="systems-title">
+    <h2 id="systems-title" class="text-4xl font-bold tracking-tight sm:text-5xl">
+      {{ ui.systems[lang()] }}
+    </h2>
+    <div class="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-4">
+      @for (system of c.systems; track system.id) {
+        <article [class]="$index < 2 ? 'md:col-span-2' : ''">
+          <h3 class="text-2xl font-bold" [class.lg:text-4xl]="$index < 2">{{ system.name }}</h3>
+          <p class="mt-2 max-w-[62ch] text-lg leading-relaxed">{{ system.description[lang()] }}</p>
+          <p class="mt-4 font-bold">{{ system.stack }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="experience" class="bg-[#eceef1] py-24" aria-labelledby="experience-title">
+    <div class="wrap">
+      <h2 id="experience-title" class="text-4xl font-bold tracking-tight sm:text-5xl">
+        {{ ui.experience[lang()] }}
+      </h2>
+      @for (job of c.jobs; track job.company) {
+        <article class="mt-14 grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h3 class="text-2xl font-bold">{{ job.company }}</h3>
+            <p class="mt-1 text-lg">{{ job.role[lang()] }}</p>
+            <p class="mt-1">{{ job.dates[lang()] }}</p>
+          </div>
+          <div class="lg:col-span-8">
+            <ul class="list-disc space-y-3 pl-5 text-lg leading-relaxed marker:text-ink/50">
+              @for (point of job.points; track $index) {
+                <li class="max-w-[68ch]">{{ point[lang()] }}</li>
+              }
+            </ul>
+            <p class="mt-5 font-bold">{{ job.stack }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="wrap py-24" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="text-4xl font-bold tracking-tight sm:text-5xl">
+      {{ ui.skills[lang()] }}
+    </h2>
+    <dl class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      @for (skill of c.skills; track $index) {
+        <div>
+          <dt class="text-lg font-bold">{{ skill.group[lang()] }}</dt>
+          <dd class="mt-2 leading-relaxed">{{ skill.items[lang()] }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+</main>
+
+<footer id="contact" class="bg-ink py-24 text-white">
+  <div class="wrap">
+    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{{ ui.contact[lang()] }}</h2>
+    <a
+      class="link mt-8 inline-block text-[clamp(1.25rem,5.6vw,5rem)] font-bold leading-tight tracking-[-0.03em]"
+      [href]="'mailto:' + c.email"
+      >{{ c.email }}</a
+    >
+    <div class="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-lg">
+      <a class="link" [href]="c.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" [href]="c.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="link" [href]="c.cv" download>{{ ui.downloadCv[lang()] }}</a>
+    </div>
+  </div>
+</footer>
+
+<dialog
+  #viewer
+  closedby="any"
+  aria-labelledby="viewer-title"
+  class="m-auto max-h-none w-[min(84rem,96vw)] max-w-none bg-ink p-0 text-white backdrop:bg-black/80"
+  (close)="viewing.set(null)"
+>
+  @if (viewing(); as project) {
+    <div class="flex items-center justify-between gap-6 px-5 py-3 sm:px-8">
+      <h2 id="viewer-title" class="text-xl font-bold">{{ project.name }}</h2>
+      <button type="button" class="link min-h-11 font-bold" (click)="viewer.close()">
+        {{ ui.close[lang()] }}
+      </button>
+    </div>
+    <div
+      #track
+      data-track
+      class="flex snap-x snap-mandatory overflow-x-auto -outline-offset-4 [scrollbar-width:none] motion-safe:scroll-smooth"
+      tabindex="0"
+      role="group"
+      [attr.aria-label]="ui.photos[lang()]"
+    >
+      @for (photo of project.photos; track photo.file) {
+        <figure class="w-full shrink-0 snap-center">
+          <div class="relative aspect-[16/10] max-h-[74svh] w-full">
+            <img
+              class="object-contain"
+              fill
+              sizes="96vw"
+              [ngSrc]="'projects/' + photo.file"
+              alt=""
+            />
+          </div>
+          <figcaption class="flex justify-between gap-6 px-5 pt-4 sm:px-8">
+            <span>{{ photo.caption[lang()] }}</span>
+            <span class="shrink-0">{{ $index + 1 }} / {{ $count }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+    <div class="flex gap-8 px-5 py-3 sm:px-8">
+      <button type="button" class="link min-h-11 font-bold" (click)="page(track, -1)">
+        {{ ui.previous[lang()] }}
+      </button>
+      <button type="button" class="link min-h-11 font-bold" (click)="page(track, 1)">
+        {{ ui.next[lang()] }}
+      </button>
+    </div>
+  }
+</dialog>

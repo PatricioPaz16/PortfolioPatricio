@@ -1,19 +1,29 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 
 import { App } from './app';
+import { projects } from './content';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-      providers: [provideRouter([])],
-    }).compileComponents();
+  it('renders every project and links to each one from the hero', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+
+    expect(page.querySelectorAll('#projects article').length).toBe(projects.length);
+    for (const { id } of projects) {
+      expect(page.querySelector(`a[href="#${id}"]`), id).toBeTruthy();
+    }
   });
 
-  it('should create the app', () => {
+  it('switches the whole page between languages', async () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    await fixture.whenStable();
+    const heading = () => fixture.nativeElement.querySelector('#projects-title').textContent.trim();
+    const before = heading();
+
+    fixture.nativeElement.querySelector('header button').click();
+    await fixture.whenStable();
+
+    expect([before, heading()].sort()).toEqual(['Freelance projects', 'Proyectos freelance']);
   });
 });

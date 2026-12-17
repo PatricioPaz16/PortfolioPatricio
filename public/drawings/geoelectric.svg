@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#fbeadb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<style>.flow{stroke-dasharray:14 12}@media (prefers-reduced-motion:no-preference){.flow{animation:f 1.6s linear infinite}}@keyframes f{to{stroke-dashoffset:-52}}</style>
+<g stroke="none">
+<path fill="#8a5127" d="M0 128h640v70c-110 22-210-14-330 2S100 220 0 200z"/>
+<path fill="#b57a45" d="M0 200c100 20 190 16 310 0s220 20 330-2v70c-130 24-230-20-350-4S90 284 0 266z"/>
+<path fill="#4b93ad" d="M0 266c90 18 170 14 290-2s220 28 350 4v42c-120 18-240-12-340 0s-200 14-300 0z"/>
+<path fill="#341807" d="M0 310c100 14 200 12 300 0s220 18 340 0v50H0z"/>
+</g>
+<path d="M0 128h640"/>
+<path d="M276 62H90v40M302 84v18h-62v0M338 84v18h62v0M364 62h186v40" stroke-width="4"/>
+<g class="flow" stroke="#ffc233"><path d="M90 160c20 60 440 60 460 0"/><path d="M90 160c-10 130 470 130 460 0"/><path d="M90 160c-50 220 510 220 460 0"/></g>
+<g stroke-width="9"><path d="M90 102v54M240 102v42M400 102v42M550 102v54"/></g>
+<rect x="276" y="14" width="88" height="70" rx="8" fill="#ffc233"/>
+<path stroke="#341807" d="M290 52l10-18 10 30 10-34 10 28 8-12h12"/>
+<g fill="#fbeadb" stroke="none" font-family="Arial,sans-serif" font-weight="700" font-size="24"><text x="56" y="112">A</text><text x="206" y="118">M</text><text x="414" y="118">N</text><text x="566" y="112">B</text></g>
+</svg>

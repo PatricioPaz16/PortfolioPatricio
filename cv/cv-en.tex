@@ -1,0 +1,118 @@
+% Compile with XeLaTeX (Arial needs fontspec).
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\usepackage[left=0.5in, right=0.5in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[unicode, hidelinks]{hyperref}
+
+\hypersetup{
+    pdftitle={Patricio Paz - Full Stack Developer - CV},
+    pdfauthor={Patricio Paz},
+    pdflang={en}
+}
+
+\setmainfont{Arial}
+
+% Never split words: an ATS reads "architec-ture" as two unknown words.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedright
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{nosep, leftmargin=1.2em, itemsep=1pt}
+
+% \job{Role}{Company}{Dates}
+\newcommand{\job}[3]{\textbf{#1, #2} \hfill \textbf{#3}\par}
+
+\begin{document}
+
+%====================
+% HEADER
+%====================
+\begin{center}
+    {\Huge \textbf{Patricio Paz}} \\[4pt]
+    {\large \textbf{Full Stack Developer | Technical Lead}} \\[4pt]
+    \href{mailto:pazpatricio028@gmail.com}{pazpatricio028@gmail.com} | +54 9 3875 018511 | Salta, Argentina \\
+    \href{https://www.linkedin.com/in/patricio-paz-344507270/}{linkedin.com/in/patricio-paz-344507270} | \href{https://portfoliopatriciopaz.web.app/main}{portfoliopatriciopaz.web.app/main}
+\end{center}
+
+%====================
+% SUMMARY
+%====================
+\section{SUMMARY}
+Full Stack Developer and Technical Lead with 5+ years of experience building web and mobile applications with Angular, React, React Native, TypeScript, NestJS, Node.js, and .NET/C\#. Experienced in leading frontend architecture and complete product lifecycles, from planning and SQL database design to REST APIs, user interfaces, and production deployment. Uses AI-assisted workflows and LLM API integrations to speed up delivery. English C1.
+
+%====================
+% SKILLS
+%====================
+\section{SKILLS}
+\textbf{Languages:} TypeScript, JavaScript, C\#, Python, SQL\par
+\textbf{Frontend:} Angular (10+), React, Next.js, RxJS, NgRx, Redux, Angular Material, Tailwind CSS, HTML5, CSS3, SCSS\par
+\textbf{Mobile:} React Native, Expo (iOS and Android)\par
+\textbf{Backend:} NestJS, Node.js, Express, .NET 7+, .NET Core, Entity Framework Core, TypeORM, Prisma, REST APIs, WebSockets, Microservices, Authentication, Role-Based Access Control\par
+\textbf{Databases and BI:} PostgreSQL, SQL Server, MySQL, Redis, Database Design, Power BI\par
+\textbf{Architecture and Practices:} Frontend Architecture, Microfrontends, SOLID, Clean Code, Agile, Scrum, Kanban\par
+\textbf{Tools, Testing and AI:} Git, GitHub, GitLab, CI/CD, Docker, Vercel, Postman, Jest, Jasmine, Karma, LLM APIs (Claude, ChatGPT)\par
+
+%====================
+% EXPERIENCE
+%====================
+\section{PROFESSIONAL EXPERIENCE}
+
+\job{Full Stack Developer}{Freelance}{Feb 2026 -- Present}
+\begin{itemize}
+    \item Design, build, and deploy complete products with Angular, NestJS, and PostgreSQL.
+    \item Building CarniApp, a butcher shop management system that predicts prices, stock, and the yield of each meat cut.
+    \item Building TuTallerOnline, a car repair shop system with quotes, vehicles, parts, and electronic invoicing (ARCA).
+    \item Built the Amarras inn website (\href{https://www.amarraspehuenia.com.ar/home}{amarraspehuenia.com.ar}), integrating the Cloudbeds booking engine.
+    \item Developed GeoElectric Salta, a Python and PostgreSQL desktop app that interprets ground resistivity data.
+    \item Other work: Vitalcer (online store), Tailoring Online (CV app), BioHogar Salta and Martin Padi (websites).
+\end{itemize}
+
+\vspace{4pt}
+\job{Frontend Lead / Semi-Senior Frontend Developer}{Tecnología BI}{Aug 2025 -- Feb 2026}
+\begin{itemize}
+    \item Led frontend development across all company projects, defining modular Angular and TypeScript architecture, UI standards, and reusable component libraries.
+    \item Built and optimized complex user journeys with RxJS, Tailwind CSS, and SCSS.
+    \item Coordinated REST API contracts and integration with backend services, and resolved production issues.
+    \item Introduced AI-assisted workflows for feature delivery, refactoring, and debugging.
+\end{itemize}
+
+\vspace{4pt}
+\job{Team Lead and Full Stack Developer}{LCH (LikeChuck)}{Dec 2021 -- Aug 2025}
+\begin{itemize}
+    \item Led the team and owned enterprise web platforms end to end: planning, database, APIs, and frontend.
+    \item Designed SQL Server schemas, business logic in .NET/C\# and Node.js, and scalable frontends in Angular and React.
+    \item Led legacy system migrations and refactoring to improve maintainability, performance, and release stability.
+    \item Supported live, high-traffic production systems by diagnosing bottlenecks and delivering rapid fixes.
+\end{itemize}
+
+%====================
+% KEY PROJECTS
+%====================
+\section{KEY ENTERPRISE PROJECTS}
+\begin{itemize}
+    \item \textbf{Fichas Horus} (Angular, .NET, C\#, SQL Server, Power BI): Census and data collection platform sold to governments. Built nearly all of the frontend independently, in 10+ versions for different clients, plus the Power BI dashboards.
+    \item \textbf{Círculo Billetera} (React Native, Expo, .NET, C\#): iOS and Android wallet that lets companies give employees credit to spend at member shops. Built a large part of the frontend independently.
+    \item \textbf{Physis Acopio:} Led end-to-end development of a real-time data processing platform with complex business rules.
+    \item \textbf{Integra / DelAgro:} Architected and built a financial system with complex state management and an API-driven architecture.
+    \item \textbf{DataXPRT:} Developed an invoice processing platform integrated with external APIs and systems.
+    \item \textbf{SIMSA:} Delivered secure workflows for the digital filing of mining sector declarations.
+\end{itemize}
+
+%====================
+% CERTIFICATIONS AND LANGUAGES
+%====================
+\section{CERTIFICATIONS AND LANGUAGES}
+\textbf{Platzi:} Advanced Angular, Angular + Tailwind CSS, React with TypeScript, React Projects from Scratch\par
+\textbf{Languages:} Spanish (Native), English (C1, Advanced)\par
+
+\end{document}

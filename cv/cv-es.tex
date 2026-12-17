@@ -1,0 +1,118 @@
+% Compilar con XeLaTeX (Arial necesita fontspec).
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\usepackage[left=0.5in, right=0.5in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[unicode, hidelinks]{hyperref}
+
+\hypersetup{
+    pdftitle={Patricio Paz - Desarrollador Full Stack - CV},
+    pdfauthor={Patricio Paz},
+    pdflang={es}
+}
+
+\setmainfont{Arial}
+
+% Nunca cortar palabras: un ATS lee "arquitec-tura" como dos palabras desconocidas.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedright
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{nosep, leftmargin=1.2em, itemsep=1pt}
+
+% \job{Puesto}{Empresa}{Fechas}
+\newcommand{\job}[3]{\textbf{#1, #2} \hfill \textbf{#3}\par}
+
+\begin{document}
+
+%====================
+% ENCABEZADO
+%====================
+\begin{center}
+    {\Huge \textbf{Patricio Paz}} \\[4pt]
+    {\large \textbf{Desarrollador Full Stack | Líder Técnico}} \\[4pt]
+    \href{mailto:pazpatricio028@gmail.com}{pazpatricio028@gmail.com} | +54 9 3875 018511 | Salta, Argentina \\
+    \href{https://www.linkedin.com/in/patricio-paz-344507270/}{linkedin.com/in/patricio-paz-344507270} | \href{https://portfoliopatriciopaz.web.app/main}{portfoliopatriciopaz.web.app/main}
+\end{center}
+
+%====================
+% RESUMEN
+%====================
+\section{RESUMEN PROFESIONAL}
+Desarrollador Full Stack y Líder Técnico con más de 5 años de experiencia en aplicaciones web y móviles con Angular, React, React Native, TypeScript, NestJS, Node.js y .NET/C\#. Experiencia liderando arquitectura frontend y ciclos de producto completos: planificación, bases de datos SQL, API REST, interfaces y puesta en producción. Uso flujos de trabajo asistidos por IA e integraciones con API de LLM para acelerar las entregas. Inglés C1.
+
+%====================
+% HABILIDADES
+%====================
+\section{HABILIDADES TÉCNICAS}
+\textbf{Lenguajes:} TypeScript, JavaScript, C\#, Python, SQL\par
+\textbf{Frontend:} Angular (10+), React, Next.js, RxJS, NgRx, Redux, Angular Material, Tailwind CSS, HTML5, CSS3, SCSS\par
+\textbf{Móvil:} React Native, Expo (iOS y Android)\par
+\textbf{Backend:} NestJS, Node.js, Express, .NET 7+, .NET Core, Entity Framework Core, TypeORM, Prisma, API REST, WebSockets, microservicios, autenticación, control de acceso por roles\par
+\textbf{Bases de datos y BI:} PostgreSQL, SQL Server, MySQL, Redis, diseño de bases de datos, Power BI\par
+\textbf{Arquitectura y prácticas:} Arquitectura frontend, microfrontends, SOLID, Clean Code, Agile, Scrum, Kanban\par
+\textbf{Herramientas, testing e IA:} Git, GitHub, GitLab, CI/CD, Docker, Vercel, Postman, Jest, Jasmine, Karma, API de LLM (Claude, ChatGPT)\par
+
+%====================
+% EXPERIENCIA
+%====================
+\section{EXPERIENCIA LABORAL}
+
+\job{Desarrollador Full Stack}{Freelance}{Feb 2026 -- Actualidad}
+\begin{itemize}
+    \item Diseño, desarrollo y publico productos completos con Angular, NestJS y PostgreSQL.
+    \item Desarrollo CarniApp, un sistema de gestión para carnicerías que predice precios, stock y el rinde de cada corte.
+    \item Desarrollo TuTallerOnline, un sistema para talleres con presupuestos, vehículos, repuestos y facturación (ARCA).
+    \item Desarrollé el sitio de la hostería Amarras (\href{https://www.amarraspehuenia.com.ar/home}{amarraspehuenia.com.ar}) e integré el motor de reservas Cloudbeds.
+    \item Desarrollé GeoElectric Salta, un programa en Python y PostgreSQL que interpreta datos de resistivímetros.
+    \item Otros: Vitalcer (tienda online), Tailoring Online (app para CV), BioHogar Salta y Martin Padi (sitios).
+\end{itemize}
+
+\vspace{4pt}
+\job{Líder Frontend / Desarrollador Frontend Semi-Senior}{Tecnología BI}{Ago 2025 -- Feb 2026}
+\begin{itemize}
+    \item Lideré el frontend de todos los proyectos de la empresa: arquitectura modular en Angular y TypeScript, estándares de UI y librerías de componentes reutilizables.
+    \item Desarrollé y optimicé flujos de usuario complejos con RxJS, Tailwind CSS y SCSS.
+    \item Coordiné los contratos y la integración de API REST con backend, y resolví problemas en producción.
+    \item Incorporé flujos de trabajo asistidos por IA para desarrollar, refactorizar y depurar.
+\end{itemize}
+
+\vspace{4pt}
+\job{Líder de Equipo y Desarrollador Full Stack}{LCH (LikeChuck)}{Dic 2021 -- Ago 2025}
+\begin{itemize}
+    \item Lideré el equipo y el ciclo completo de plataformas empresariales: planificación, datos, API y frontend.
+    \item Diseñé esquemas en SQL Server, lógica de negocio en .NET/C\# y Node.js, y frontends escalables en Angular y React.
+    \item Lideré migraciones y refactorizaciones de sistemas heredados para mejorar su rendimiento y estabilidad.
+    \item Di soporte a sistemas en producción de alto tráfico: diagnóstico de cuellos de botella y correcciones.
+\end{itemize}
+
+%====================
+% PROYECTOS
+%====================
+\section{PROYECTOS EMPRESARIALES DESTACADOS}
+\begin{itemize}
+    \item \textbf{Fichas Horus} (Angular, .NET, C\#, SQL Server, Power BI): Plataforma de censado y toma de datos vendida a gobiernos. Desarrollé casi todo el frontend de forma individual, en más de 10 versiones para distintos clientes, y los tableros de Power BI.
+    \item \textbf{Círculo Billetera} (React Native, Expo, .NET, C\#): Billetera para iOS y Android con la que las empresas dan crédito a sus empleados para gastar en comercios adheridos. Desarrollé gran parte del frontend de forma individual.
+    \item \textbf{Physis Acopio:} Lideré el desarrollo completo de una plataforma de datos en tiempo real.
+    \item \textbf{Integra / DelAgro:} Diseñé y desarrollé un sistema financiero con arquitectura basada en API.
+    \item \textbf{DataXPRT:} Desarrollé una plataforma de procesamiento de facturas integrada con API y sistemas externos.
+    \item \textbf{SIMSA:} Desarrollé flujos seguros para la presentación digital de declaraciones del sector minero.
+\end{itemize}
+
+%====================
+% CURSOS E IDIOMAS
+%====================
+\section{CERTIFICACIONES E IDIOMAS}
+\textbf{Platzi:} Advanced Angular, Angular + Tailwind CSS, React with TypeScript, React Projects from Scratch\par
+\textbf{Idiomas:} Español (nativo), Inglés (C1, avanzado)\par
+
+\end{document}
