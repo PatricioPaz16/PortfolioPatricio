@@ -38,7 +38,7 @@
         >
           {{ ui.write[lang()] }}
         </a>
-        <a class="link" [href]="c.cv" download>{{ ui.downloadCv[lang()] }}</a>
+        <a class="link" [href]="c.cv[lang()]" download>{{ ui.downloadCv[lang()] }}</a>
         <a class="link" [href]="c.linkedin" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
@@ -216,7 +216,7 @@
     <div class="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-lg">
       <a class="link" [href]="c.linkedin" target="_blank" rel="noopener">LinkedIn</a>
       <a class="link" [href]="c.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="link" [href]="c.cv" download>{{ ui.downloadCv[lang()] }}</a>
+      <a class="link" [href]="c.cv[lang()]" download>{{ ui.downloadCv[lang()] }}</a>
     </div>
   </div>
 </footer>

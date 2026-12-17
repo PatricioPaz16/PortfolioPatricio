@@ -27,4 +27,4 @@ Cada proyecto freelance usa `public/drawings/<id>.svg`, con el mismo `id` que en
 
 ## Actualizar el CV
 
-Reemplazá `public/Patricio-Paz-CV.pdf` sin cambiarle el nombre.
+Reemplazá `public/Patricio-Paz-CV-ES.pdf` y `public/Patricio-Paz-CV-EN.pdf` sin cambiarles el nombre. Cada idioma de la web descarga el suyo. El código fuente está en `cv/`.

@@ -39,7 +39,7 @@ export interface Job {
 export const email = 'pazpatricio028@gmail.com';
 export const linkedin = 'https://www.linkedin.com/in/patricio-paz-344507270/';
 export const whatsapp = 'https://wa.me/5493875018511';
-export const cv = 'Patricio-Paz-CV.pdf';
+export const cv: Text = { es: 'Patricio-Paz-CV-ES.pdf', en: 'Patricio-Paz-CV-EN.pdf' };
 
 export const ui = {
   navProjects: { es: 'Proyectos', en: 'Projects' },
